@@ -5,237 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LeakProof Leads — AI Receptionist for Plumbers</title>
 
-<!--
-  ============================================================
-  EDIT THESE TWO LINES ONLY (in the CONFIG script at the very
-  bottom of this file) before you publish:
-     DEMO_PHONE  = your live demo number
-     BOOK_LINK   = your Cal.com / booking / funnel URL
-  ============================================================
--->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --ink: #14181b;
-    --ink-2: #1d242a;
-    --ink-soft: #5c666d;
-    --bg: #e7eaeb;           /* cool concrete grey — trade, not literary cream */
-    --surface: #ffffff;
-    --border: #d3d8da;
-    --copper: #c0612f;        /* the leak / money accent */
-    --copper-deep: #97461f;
-    --brass: #d6a544;
-    --teal: #0e8a7d;          /* the sealed / water accent */
-    --teal-deep: #0a665c;
+    --ink: #14181b; --ink-2: #1d242a; --ink-soft: #5c666d;
+    --bg: #e7eaeb; --surface: #ffffff; --border: #d3d8da;
+    --copper: #c0612f; --copper-deep: #97461f; --brass: #d6a544;
+    --teal: #0e8a7d; --teal-deep: #0a665c;
     --display: 'Archivo', system-ui, sans-serif;
     --body: 'Hanken Grotesk', system-ui, sans-serif;
     --mono: 'Spline Sans Mono', ui-monospace, monospace;
   }
-
   html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--body);
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
+  body { font-family: var(--body); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   .wrap { width: min(1120px, 92vw); margin: 0 auto; }
-
   h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -0.02em; }
-  .eyebrow {
-    font-family: var(--mono); font-size: 12px; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
-  }
+  .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
 
-  /* ---------- NAV ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(20,24,27,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(20,24,27,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.08); }
   .nav-in { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-  .logo { display: flex; align-items: center; gap: 9px; color: #fff; font-family: var(--display);
-          font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+  .logo { display: flex; align-items: center; gap: 9px; color: #fff; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
   .logo svg { width: 22px; height: 22px; }
   .nav-links { display: flex; align-items: center; gap: 28px; }
   .nav-links a { color: #c3ccd1; text-decoration: none; font-size: 14px; font-weight: 500; }
   .nav-links a:hover { color: #fff; }
-  .nav-cta {
-    background: var(--copper); color: #fff; padding: 9px 18px; border-radius: 4px;
-    font-family: var(--display); font-weight: 700; font-size: 14px; text-decoration: none;
-    border: 1px solid var(--copper-deep);
-  }
+  .nav-cta { background: var(--copper); color: #fff; padding: 9px 18px; border-radius: 4px; font-family: var(--display); font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid var(--copper-deep); }
   .nav-cta:hover { background: var(--copper-deep); }
-  .nav-toggle { display: none; }
 
-  /* ---------- HERO ---------- */
-  .hero {
-    background: var(--ink);
-    color: #eef2f3;
-    position: relative;
-    overflow: hidden;
-    padding: 76px 0 90px;
-  }
-  /* faint blueprint grid */
-  .hero::before {
-    content: ''; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(ellipse 90% 70% at 30% 20%, #000 40%, transparent 100%);
-  }
-  .hero-grid {
-    position: relative; z-index: 1;
-    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
-  }
+  /* HERO */
+  .hero { background: var(--ink); color: #eef2f3; position: relative; overflow: hidden; padding: 76px 0 90px; }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 34px 34px; mask-image: radial-gradient(ellipse 90% 70% at 30% 20%, #000 40%, transparent 100%); }
+  /* pipe illustration */
+  .pipe-bg { position:absolute;top:0;right:0;width:55%;height:100%;pointer-events:none;overflow:hidden; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
   .hero .eyebrow { color: var(--brass); margin-bottom: 18px; }
   .hero h1 { font-size: clamp(38px, 5.4vw, 62px); font-weight: 800; }
-  .hero h1 .drip { color: var(--copper); position: relative; }
+  .hero h1 .highlight { color: var(--copper); position: relative; }
   .hero p.lead { color: #aeb8bd; font-size: 18px; margin: 22px 0 30px; max-width: 30em; }
-
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn-call {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--copper); color: #fff; text-decoration: none;
-    font-family: var(--display); font-weight: 700; font-size: 16px;
-    padding: 14px 22px; border-radius: 5px; border: 1px solid var(--copper-deep);
-  }
+  .btn-call { display: inline-flex; align-items: center; gap: 10px; background: var(--copper); color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 16px; padding: 14px 22px; border-radius: 5px; border: 1px solid var(--copper-deep); }
   .btn-call:hover { background: var(--copper-deep); }
   .btn-call .num { font-family: var(--mono); font-weight: 600; }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: #eef2f3; text-decoration: none; font-weight: 600; font-size: 15px;
-    padding: 14px 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.22);
-  }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: #eef2f3; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.22); }
   .btn-ghost:hover { border-color: #fff; }
 
-  /* ---------- LEAK METER (signature) ---------- */
-  .meter {
-    background: linear-gradient(180deg, #20272d, #161b1f);
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 12px;
-    padding: 26px 26px 24px;
-    box-shadow: 0 24px 60px -28px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
-    position: relative;
-  }
+  /* METER */
+  .meter { background: linear-gradient(180deg, #20272d, #161b1f); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 26px 26px 24px; box-shadow: 0 24px 60px -28px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05); position: relative; }
   .meter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .meter-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
-                 text-transform: uppercase; color: #8b969c; }
-  .meter-badge {
-    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-    padding: 4px 9px; border-radius: 3px; background: rgba(192,97,47,0.18);
-    color: var(--copper); border: 1px solid rgba(192,97,47,0.4);
-    transition: all .4s ease;
-  }
-  .meter.sealed .meter-badge { background: rgba(14,138,125,0.18); color: #2bbcab;
-                               border-color: rgba(14,138,125,0.5); }
-
-  .meter-readout { text-align: center; padding: 6px 0 14px; position: relative; }
+  .meter-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8b969c; }
+  .meter-badge { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 4px 9px; border-radius: 3px; background: rgba(192,97,47,0.18); color: var(--copper); border: 1px solid rgba(192,97,47,0.4); transition: all .4s ease; }
+  .meter.sealed .meter-badge { background: rgba(14,138,125,0.18); color: #2bbcab; border-color: rgba(14,138,125,0.5); }
+  .meter-readout { text-align: center; padding: 6px 0 14px; }
   .meter-readout .label { font-size: 13px; color: #8b969c; margin-bottom: 4px; }
-  .meter-value {
-    font-family: var(--mono); font-weight: 600; font-size: clamp(40px, 6vw, 56px);
-    color: var(--copper); letter-spacing: -0.02em; line-height: 1;
-    transition: color .4s ease;
-  }
+  .meter-value { font-family: var(--mono); font-weight: 600; font-size: clamp(40px, 6vw, 56px); color: var(--copper); letter-spacing: -0.02em; line-height: 1; transition: color .4s ease; }
   .meter.sealed .meter-value { color: #2bbcab; }
   .meter-readout .per { font-size: 12px; color: #707b81; margin-top: 6px; font-family: var(--mono); }
-
-  /* drips */
-  .drip-track { position: absolute; top: 70px; right: 20px; width: 10px; height: 70px; pointer-events: none; }
-  .drip {
-    position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 0 50% 50% 50%;
-    background: var(--copper); opacity: 0; transform: rotate(45deg);
-    animation: drop 2.2s linear infinite;
-  }
-  .drip:nth-child(2) { animation-delay: .9s; }
-  .drip:nth-child(3) { animation-delay: 1.6s; }
-  .meter.sealed .drip { animation-play-state: paused; opacity: 0; }
-  @keyframes drop {
-    0% { opacity: 0; top: 0; }
-    12% { opacity: .9; }
-    80% { opacity: .8; }
-    100% { opacity: 0; top: 64px; }
-  }
-
   .meter-controls { display: grid; gap: 16px; margin-top: 6px; }
   .ctrl label { display: flex; justify-content: space-between; font-size: 13px; color: #c3ccd1; margin-bottom: 7px; }
   .ctrl label b { font-family: var(--mono); color: #fff; font-weight: 600; }
-  input[type=range] {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 4px;
-    background: #39424a; outline: none; cursor: pointer;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
-    background: var(--brass); border: 3px solid #20272d; box-shadow: 0 0 0 1px var(--brass);
-  }
-  input[type=range]::-moz-range-thumb {
-    width: 16px; height: 16px; border-radius: 50%; background: var(--brass);
-    border: 3px solid #20272d;
-  }
-  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(214,165,68,0.5); }
-
-  .seal-btn {
-    margin-top: 20px; width: 100%; cursor: pointer;
-    font-family: var(--display); font-weight: 700; font-size: 15px;
-    padding: 13px; border-radius: 6px; border: 1px solid var(--teal-deep);
-    background: var(--teal); color: #fff; transition: background .25s ease;
-  }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 4px; background: #39424a; outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--brass); border: 3px solid #20272d; box-shadow: 0 0 0 1px var(--brass); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--brass); border: 3px solid #20272d; }
+  .seal-btn { margin-top: 20px; width: 100%; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; padding: 13px; border-radius: 6px; border: 1px solid var(--teal-deep); background: var(--teal); color: #fff; transition: background .25s ease; }
   .seal-btn:hover { background: var(--teal-deep); }
   .meter-foot { font-size: 11px; color: #6b757b; text-align: center; margin-top: 12px; line-height: 1.45; }
 
-  /* ---------- TRUST STRIP ---------- */
+  /* drips — contained inside meter card only */
+  .drip-track { position: absolute; top: 56px; right: 20px; width: 12px; height: 90px; pointer-events: none; overflow: hidden; }
+  .drip {
+    position: absolute; left: 2px; top: 0;
+    width: 9px; height: 13px;
+    background: var(--copper);
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    clip-path: polygon(50% 0%, 100% 60%, 85% 100%, 15% 100%, 0% 60%);
+    opacity: 0;
+    animation: drop 2.4s ease-in infinite;
+  }
+  .drip:nth-child(2) { animation-delay: 0.85s; }
+  .drip:nth-child(3) { animation-delay: 1.7s; }
+  .meter.sealed .drip { animation-play-state: paused; opacity: 0 !important; }
+  @keyframes drop {
+    0%   { opacity: 0;   top: 0;   transform: scaleY(0.6) scaleX(0.8); }
+    8%   { opacity: 1;   transform: scaleY(1) scaleX(1); }
+    80%  { opacity: 0.85; }
+    100% { opacity: 0;   top: 80px; transform: scaleY(1.1) scaleX(0.9); }
+  }
+  @media (prefers-reduced-motion: reduce) { .drip { animation: none; opacity: 0; } }
+
+  /* TRUST STRIP */
   .strip { background: var(--ink-2); color: #c7d0d4; padding: 18px 0; }
   .strip-in { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; text-align: center; }
   .strip-in span { font-size: 14px; }
   .strip-in b { font-family: var(--mono); color: var(--brass); font-weight: 600; }
 
-  /* ---------- SECTION SHELL ---------- */
+  /* SECTIONS */
   .sec { padding: 84px 0; }
   .sec-head { max-width: 40em; margin-bottom: 44px; }
   .sec-head .eyebrow { color: var(--copper); margin-bottom: 14px; }
   .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
   .sec-head p { color: var(--ink-soft); font-size: 17px; margin-top: 14px; }
 
-  /* ---------- CAPABILITIES GRID ---------- */
+  /* CAPS */
   .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .cap {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 22px; transition: transform .2s ease, box-shadow .2s ease;
-  }
+  .cap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; transition: transform .2s ease, box-shadow .2s ease; }
   .cap:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -22px rgba(20,24,27,0.5); }
-  .cap-ico {
-    width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center;
-    background: rgba(192,97,47,0.10); color: var(--copper); margin-bottom: 14px;
-  }
+  .cap-ico { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: rgba(192,97,47,0.10); color: var(--copper); margin-bottom: 14px; }
   .cap-ico svg { width: 21px; height: 21px; }
   .cap h3 { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
   .cap p { font-size: 14px; color: var(--ink-soft); }
 
-  /* ---------- HOW IT WORKS ---------- */
+  /* HOW */
   .how { background: var(--ink); color: #eef2f3; }
   .how .sec-head .eyebrow { color: var(--brass); }
   .how .sec-head p { color: #aeb8bd; }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
   .step { position: relative; padding-top: 22px; border-top: 2px solid rgba(255,255,255,0.12); }
-  .step::before {
-    counter-increment: s; content: counter(s);
-    font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--copper);
-    position: absolute; top: -12px; left: 0; background: var(--ink); padding-right: 10px;
-  }
+  .step::before { counter-increment: s; content: counter(s); font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--copper); position: absolute; top: -12px; left: 0; background: var(--ink); padding-right: 10px; }
   .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
   .step p { font-size: 15px; color: #aeb8bd; }
 
-  /* ---------- FINAL CTA ---------- */
+  /* FINAL CTA */
   .final { background: linear-gradient(135deg, var(--teal-deep), var(--teal)); color: #fff; text-align: center; }
   .final h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
   .final p { font-size: 18px; opacity: .92; margin: 16px auto 32px; max-width: 32em; }
@@ -243,24 +137,20 @@
   .final .btn-call { background: #fff; color: var(--teal-deep); border-color: rgba(0,0,0,0.06); }
   .final .btn-call:hover { background: #f0f0ee; }
   .final .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.55); }
-  .final small { display: block; margin-top: 22px; font-family: var(--mono); font-size: 12px;
-                 letter-spacing: 0.06em; opacity: .85; }
+  .final small { display: block; margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; opacity: .85; }
 
-  /* ---------- FOOTER ---------- */
+  /* FOOTER */
   .foot { background: var(--ink); color: #7e888e; padding: 30px 0; }
   .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
   .foot .logo { font-size: 15px; }
 
-  /* ---------- RESPONSIVE ---------- */
+  /* RESPONSIVE */
   @media (max-width: 880px) {
     .hero-grid { grid-template-columns: 1fr; gap: 38px; }
     .caps, .steps { grid-template-columns: 1fr; }
     .nav-links { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .drip { animation: none; opacity: 0; }
-    html { scroll-behavior: auto; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -283,13 +173,51 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <!-- pipe illustration -->
+  <div class="pipe-bg" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 520 540" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="rgba(255,255,255,0.09)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="340" y1="0" x2="340" y2="100"/><line x1="340" y1="100" x2="460" y2="100"/>
+        <line x1="460" y1="0" x2="460" y2="100"/><line x1="340" y1="100" x2="340" y2="200"/>
+        <line x1="240" y1="200" x2="420" y2="200"/><line x1="240" y1="160" x2="240" y2="290"/>
+        <line x1="420" y1="200" x2="420" y2="300"/><line x1="420" y1="300" x2="520" y2="300"/>
+        <line x1="240" y1="290" x2="160" y2="290"/><line x1="160" y1="240" x2="160" y2="370"/>
+        <line x1="160" y1="370" x2="330" y2="370"/><line x1="330" y1="345" x2="330" y2="460"/>
+        <line x1="460" y1="300" x2="460" y2="240"/><line x1="440" y1="240" x2="520" y2="240"/>
+        <line x1="140" y1="370" x2="140" y2="540"/>
+      </g>
+      <g stroke="rgba(255,255,255,0.05)" stroke-width="5" fill="none" stroke-linecap="round">
+        <line x1="490" y1="0" x2="490" y2="80"/><line x1="490" y1="80" x2="520" y2="80"/>
+      </g>
+      <g fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5">
+        <circle cx="340" cy="100" r="7"/><circle cx="240" cy="200" r="7"/><circle cx="420" cy="200" r="7"/>
+        <circle cx="240" cy="290" r="7"/><circle cx="160" cy="290" r="7"/><circle cx="420" cy="300" r="7"/>
+        <circle cx="160" cy="370" r="7"/><circle cx="460" cy="300" r="7"/><circle cx="330" cy="370" r="7"/>
+      </g>
+      <g fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1">
+        <circle cx="340" cy="100" r="14"/><circle cx="240" cy="200" r="14"/>
+        <circle cx="420" cy="200" r="14"/><circle cx="160" cy="290" r="14"/>
+        <circle cx="420" cy="300" r="14"/><circle cx="330" cy="370" r="14"/>
+      </g>
+      <path d="M330 400 C330 400 324 422 324 436 A6 6 0 0 0 336 436 C336 422 330 400 330 400Z" fill="#c0612f" opacity="0.65"/>
+      <ellipse cx="330" cy="441" rx="6" ry="3.5" fill="#c0612f" opacity="0.3"/>
+      <circle cx="330" cy="398" r="3" fill="#c0612f" opacity="0.45"/>
+      <path d="M140 430 C140 430 135 448 135 459 A5 5 0 0 0 145 459 C145 448 140 430 140 430Z" fill="#c0612f" opacity="0.5"/>
+      <ellipse cx="140" cy="463" rx="5" ry="3" fill="#c0612f" opacity="0.25"/>
+      <circle cx="140" cy="428" r="2.5" fill="#c0612f" opacity="0.35"/>
+    </svg>
+  </div>
+
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">AI receptionist · built for plumbers</p>
-      <h1>Every missed call is money <span class="drip">down the drain.</span></h1>
+      <h1>Every missed call is money <span class="highlight">down the drain.</span></h1>
       <p class="lead">You're under a sink, on a roof, or asleep — and the phone rings. LeakProof answers every call, books the job into your calendar, and texts the confirmation. 24/7. No voicemail, no lost work.</p>
       <div class="hero-ctas">
-        <a class="btn-call" data-call href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>Hear the AI live: <span class="num" data-phone>+1 (000) 000-0000</span></a>
+        <a class="btn-call" data-call href="#">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
+          Call the Live AI Receptionist: <span class="num" data-phone></span>
+        </a>
         <a class="btn-ghost" data-book href="#">Book a 15-min demo →</a>
       </div>
     </div>
@@ -300,7 +228,7 @@
         <span class="meter-title">Missed-call leak calculator</span>
         <span class="meter-badge" id="badge">● LEAKING</span>
       </div>
-      <div class="drip-track"><i class="drip"></i><i class="drip"></i><i class="drip"></i></div>
+      <div class="drip-track" aria-hidden="true"><i class="drip"></i><i class="drip"></i><i class="drip"></i></div>
       <div class="meter-readout">
         <div class="label">You're losing about</div>
         <div class="meter-value" id="value">$0</div>
@@ -410,7 +338,10 @@
     <h2>Stop the leak this week.</h2>
     <p>Call the number below right now — you'll be talking to the exact AI that could be answering your shop's phone by Friday.</p>
     <div class="final-ctas">
-      <a class="btn-call" data-call href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span class="num" data-phone>+1 (000) 000-0000</span></a>
+      <a class="btn-call" data-call href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
+        Call the Live AI Receptionist: <span class="num" data-phone></span>
+      </a>
       <a class="btn-ghost" data-book href="#">Book a 15-min demo →</a>
     </div>
     <small>Setup in days, not weeks · keep your existing number</small>
@@ -425,29 +356,26 @@
       LeakProof Leads
     </a>
     <span>© 2026 LeakProof Leads · Powered by TA Solutions</span>
-    <span data-phone>+1 (000) 000-0000</span>
+    <span data-phone></span>
   </div>
 </footer>
 
-<!-- Calendly widget -->
+<!-- Calendly -->
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
 
 <script>
   /* ============================================================
-     CONFIG — edit these two values, then publish.
+     CONFIG — only edit these two lines
      ============================================================ */
-  const DEMO_PHONE   = "+1 (000) 000-0000";                         // <-- your live demo number
-  const CALENDLY_URL = "https://calendly.com/talha-aiworks/30min"; // <-- your Calendly link
+  const DEMO_PHONE   = "+1 (870) 569-0688";
+  const CALENDLY_URL = "https://calendly.com/talha-aiworks/30min";
   /* ============================================================ */
 
   document.addEventListener("DOMContentLoaded", function () {
-    // wire phone numbers
     const telHref = "tel:" + DEMO_PHONE.replace(/[^0-9+]/g, "");
     document.querySelectorAll("[data-phone]").forEach(el => el.textContent = DEMO_PHONE);
     document.querySelectorAll("[data-call]").forEach(el => el.setAttribute("href", telHref));
-
-    // wire all booking buttons → open Calendly popup
     document.querySelectorAll("[data-book]").forEach(el => {
       el.setAttribute("href", "#");
       el.addEventListener("click", function (e) {
@@ -455,7 +383,6 @@
         if (window.Calendly) {
           Calendly.initPopupWidget({ url: CALENDLY_URL });
         } else {
-          // fallback: open in new tab if widget hasn't loaded
           window.open(CALENDLY_URL, "_blank");
         }
       });
@@ -463,26 +390,22 @@
   });
 </script>
 
-  // ----- Leak meter -----
 <script>
+  /* Leak meter */
   const CAPTURE = 0.5, WEEKS = 52;
-  const calls = document.getElementById("calls");
-  const job   = document.getElementById("job");
+  const calls  = document.getElementById("calls");
+  const job    = document.getElementById("job");
   const callsV = document.getElementById("callsV");
   const jobV   = document.getElementById("jobV");
   const valueEl = document.getElementById("value");
-  const meter = document.getElementById("meter");
-  const badge = document.getElementById("badge");
+  const meter  = document.getElementById("meter");
+  const badge  = document.getElementById("badge");
   const sealBtn = document.getElementById("seal");
-
-  let sealed = false;
-  let current = 0;
+  let sealed = false, current = 0;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 
-  function target() {
-    return (+calls.value) * (+job.value) * CAPTURE * WEEKS;
-  }
+  function target() { return (+calls.value) * (+job.value) * CAPTURE * WEEKS; }
 
   function animateTo(to) {
     if (reduce) { current = to; valueEl.textContent = fmt(to); return; }
@@ -504,16 +427,14 @@
   }
 
   function unseal() {
-    sealed = false;
-    meter.classList.remove("sealed");
+    sealed = false; meter.classList.remove("sealed");
     badge.textContent = "● LEAKING";
     sealBtn.textContent = "Seal the leak with LeakProof →";
     animateTo(target());
   }
 
   function seal() {
-    sealed = true;
-    meter.classList.add("sealed");
+    sealed = true; meter.classList.add("sealed");
     badge.textContent = "✓ SEALED";
     sealBtn.textContent = "See it leak again";
     animateTo(0);
